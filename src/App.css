@@ -1,0 +1,369 @@
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html, body, #root {
+          height: 100%;
+          width: 100%;
+          overflow-x: hidden;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .app-container {
+          min-height: 100vh;
+          min-height: 100dvh; /* Mobile viewport height */
+          width: 100%;
+          background: linear-gradient(135deg, #034694 0%, #0a4ca3 50%, #1e5aa8 100%);
+          padding: 1rem;
+          overflow-y: auto;
+        }
+
+        .content-wrapper {
+          max-width: 900px;
+          width: 100%;
+          margin: 0 auto;
+          padding-bottom: 2rem;
+        }
+
+        .header {
+          text-align: center;
+          margin-bottom: 2rem;
+          color: white;
+          padding-top: 1rem;
+        }
+
+        .icon-circle {
+          width: 70px;
+          height: 70px;
+          background: white;
+          border-radius: 50%;
+          margin: 0 auto 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 2rem;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .main-title {
+          font-size: 2.5rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+          font-size: 1.1rem;
+          opacity: 0.95;
+        }
+
+        .notification {
+          padding: 1rem 1.5rem;
+          border-radius: 12px;
+          margin-bottom: 1.5rem;
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          font-weight: 500;
+          animation: slideIn 0.3s ease;
+        }
+
+        .notification.success {
+          background: #034694;
+          color: white;
+          border: 2px solid #0a4ca3;
+        }
+
+        .notification.error {
+          background: #ef4444;
+          color: white;
+          border: 2px solid #dc2626;
+        }
+
+        @keyframes slideIn {
+          from {
+            transform: translateY(-20px);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        .card {
+          background: white;
+          border-radius: 24px;
+          padding: 2rem;
+          box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .form-group {
+          margin-bottom: 1.5rem;
+        }
+
+        .label {
+          display: block;
+          font-weight: 600;
+          color: #374151;
+          margin-bottom: 0.75rem;
+          font-size: 0.95rem;
+        }
+
+        .icon-label {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        /* Force light background for inputs - override dark mode */
+        .input {
+          width: 100%;
+          padding: 1rem 1.25rem;
+          border: 2px solid #e5e7eb;
+          border-radius: 12px;
+          font-size: 1rem;
+          transition: all 0.2s;
+          background-color: white !important;
+          color: #1f2937 !important;
+          -webkit-appearance: none;
+          appearance: none;
+        }
+
+        .input:focus {
+          outline: none;
+          border-color: #034694;
+          box-shadow: 0 0 0 3px rgba(3, 70, 148, 0.1);
+          background-color: white !important;
+        }
+
+        /* Override autofill styles */
+        .input:-webkit-autofill,
+        .input:-webkit-autofill:hover,
+        .input:-webkit-autofill:focus {
+          -webkit-text-fill-color: #1f2937 !important;
+          -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+          box-shadow: 0 0 0px 1000px white inset !important;
+          background-color: white !important;
+        }
+
+        .button-group {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+        }
+
+        .type-button {
+          padding: 1rem;
+          border: none;
+          border-radius: 12px;
+          font-weight: 600;
+          font-size: 1rem;
+          cursor: pointer;
+          transition: all 0.2s;
+          background: #f3f4f6;
+          color: #374151;
+        }
+
+        .type-button:hover {
+          background: #e5e7eb;
+        }
+
+        .type-button.active {
+          background: linear-gradient(135deg, #034694, #0a4ca3);
+          color: white;
+          transform: scale(1.02);
+          box-shadow: 0 4px 12px rgba(3, 70, 148, 0.3);
+        }
+
+        .select-box {
+          max-height: 320px;
+          overflow-y: auto;
+          border: 2px solid #e5e7eb;
+          border-radius: 12px;
+          background: #f9fafb;
+        }
+
+        .select-item {
+          padding: 1.25rem;
+          border-bottom: 1px solid #e5e7eb;
+          cursor: pointer;
+          transition: all 0.2s;
+          position: relative;
+          background: white;
+          color: #1f2937;
+        }
+
+        .select-item:hover {
+          background: #dbeafe;
+        }
+
+        .select-item.selected {
+          background: linear-gradient(135deg, #034694, #0a4ca3);
+          color: white;
+          border-left: 4px solid #001f3f;
+        }
+
+        .select-item-title {
+          font-weight: 600;
+          font-size: 1.1rem;
+          margin-bottom: 0.25rem;
+          color: inherit;
+        }
+
+        .select-item-subtitle {
+          font-size: 0.9rem;
+          opacity: 0.8;
+          color: inherit;
+        }
+
+        .selection-badge {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          background: white;
+          color: #034694;
+          border-radius: 50%;
+          width: 24px;
+          height: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          font-size: 0.9rem;
+        }
+
+        .selected-count {
+          background: #034694;
+          color: white;
+          padding: 0.5rem 1rem;
+          border-radius: 8px;
+          font-weight: 600;
+          margin-top: 0.5rem;
+          display: inline-block;
+        }
+
+        .loading-state {
+          padding: 3rem;
+          text-align: center;
+          color: #6b7280;
+        }
+
+        .spinner {
+          width: 40px;
+          height: 40px;
+          border: 4px solid #e5e7eb;
+          border-top-color: #034694;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+          margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+
+        .submit-button {
+          width: 100%;
+          padding: 1.25rem;
+          background: linear-gradient(135deg, #034694, #0a4ca3);
+          color: white;
+          border: none;
+          border-radius: 12px;
+          font-size: 1.1rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.75rem;
+        }
+
+        .submit-button:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px rgba(3, 70, 148, 0.3);
+        }
+
+        .submit-button:disabled {
+          background: #9ca3af;
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+
+        .footer {
+          margin-top: 2rem;
+          text-align: center;
+          color: white;
+        }
+
+        .footer-text {
+          font-size: 1.1rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .footer-small {
+          font-size: 0.9rem;
+          opacity: 0.9;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+          .app-container {
+            padding: 0.5rem;
+          }
+
+          .main-title {
+            font-size: 1.75rem;
+          }
+
+          .subtitle {
+            font-size: 1rem;
+          }
+
+          .card {
+            padding: 1.5rem;
+            border-radius: 16px;
+          }
+
+          .button-group {
+            gap: 0.75rem;
+          }
+
+          .type-button {
+            padding: 0.875rem;
+            font-size: 0.95rem;
+          }
+
+          .select-box {
+            max-height: 250px;
+          }
+
+          .icon-circle {
+            width: 60px;
+            height: 60px;
+            font-size: 1.75rem;
+          }
+        }
+
+        /* Small mobile screens */
+        @media (max-width: 480px) {
+          .main-title {
+            font-size: 1.5rem;
+          }
+
+          .card {
+            padding: 1.25rem;
+          }
+
+          .button-group {
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+          }
+        }
